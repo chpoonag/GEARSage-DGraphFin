@@ -6,7 +6,10 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch_geometric.utils.subgraph import k_hop_subgraph
+try:
+    from torch_geometric.utils.subgraph import k_hop_subgraph    # torch_geometric==2.0.4
+except:
+    from torch_geometric.utils import k_hop_subgraph    # torch_geometric==2.7.0
 
 from feat_func import data_process
 from models import GEARSage
